@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+.env
+.env.*
+
+# Build / tooling
+.build/
+dist/
+*.egg-info/
+.coverage
+.pytest_cache/
+ruff_cache/
+.mypy_cache/
+
+# Spark / Databricks / Delta
+spark-warehouse/
+metastore_db/
+derby.log
+*.lck
+
+# Data outputs
+out/
+tmp/
+.dbsql/

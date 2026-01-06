@@ -1,0 +1,5 @@
+product_id,product_name,category,brand,unit_price,active
+P001,T-shirt,Apparel,Acme,10.00,true
+P002,Sneakers,Footwear,Acme,55.90,true
+P003,Cap,Apparel,BrandX,7.50,true
+P002,Sneakers,Footwear,Acme,59.90,true

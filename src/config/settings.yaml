@@ -1,0 +1,35 @@
+# Settings for Databricks (default) and local runs.
+# In Databricks, it is recommended to use a Unity Catalog catalog + schema.
+# Locally (tests), catalog/schema are ignored and base_path is used for file writes.
+
+project:
+  name: ecommerce_lakehouse
+  timezone: UTC
+
+storage:
+  # For Databricks: use a volume or dbfs path (example: /Volumes/main/ecommerce/data)
+  # For local: use a writable filesystem path
+  base_path: "/tmp/ecommerce_lakehouse"
+
+databricks:
+  catalog: "main"
+  schema: "ecommerce"
+
+tables:
+  bronze:
+    customers: "bronze_customers"
+    products: "bronze_products"
+    orders: "bronze_orders"
+    order_items: "bronze_order_items"
+    api_payloads: "bronze_api_payloads"
+  silver:
+    customers: "silver_customers"
+    products: "silver_products"
+    orders: "silver_orders"
+    order_items: "silver_order_items"
+  gold:
+    dim_customer: "dim_customer"
+    dim_product: "dim_product"
+    dim_date: "dim_date"
+    fact_order_items: "fact_order_items"
+    kpi_daily: "kpi_daily"

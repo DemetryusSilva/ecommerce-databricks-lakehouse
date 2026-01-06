@@ -1,0 +1,5 @@
+# Minimal runtime dependencies (local dev/testing)
+# Databricks already provides Spark + Delta. Locally, you can run tests with pyspark.
+pyspark>=3.4,<3.6
+pyyaml>=6.0
+requests>=2.31

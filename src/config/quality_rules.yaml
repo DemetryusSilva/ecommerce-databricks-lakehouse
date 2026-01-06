@@ -1,0 +1,59 @@
+# Declarative data quality rules. This file is used by src/quality/run_quality.py
+# Each rule produces PASS/FAIL and a violations_count.
+
+rules:
+  - name: "silver_customers_pk_not_null"
+    layer: "silver"
+    table: "customers"
+    type: "not_null"
+    columns: ["customer_id"]
+
+  - name: "silver_customers_pk_unique"
+    layer: "silver"
+    table: "customers"
+    type: "unique"
+    columns: ["customer_id"]
+
+  - name: "silver_products_pk_not_null"
+    layer: "silver"
+    table: "products"
+    type: "not_null"
+    columns: ["product_id"]
+
+  - name: "silver_orders_pk_not_null"
+    layer: "silver"
+    table: "orders"
+    type: "not_null"
+    columns: ["order_id"]
+
+  - name: "silver_orders_status_domain"
+    layer: "silver"
+    table: "orders"
+    type: "in_set"
+    column: "order_status"
+    allowed_values: ["created", "paid", "shipped", "delivered", "cancelled"]
+
+  - name: "silver_orders_fk_customer_exists"
+    layer: "silver"
+    table: "orders"
+    type: "fk_exists"
+    column: "customer_id"
+    ref_layer: "silver"
+    ref_table: "customers"
+    ref_column: "customer_id"
+
+  - name: "silver_order_items_fk_product_exists"
+    layer: "silver"
+    table: "order_items"
+    type: "fk_exists"
+    column: "product_id"
+    ref_layer: "silver"
+    ref_table: "products"
+    ref_column: "product_id"
+
+  - name: "gold_fact_has_positive_quantity"
+    layer: "gold"
+    table: "fact_order_items"
+    type: "gt"
+    column: "quantity"
+    threshold: 0

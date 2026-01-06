@@ -1,0 +1,5 @@
+customer_id,full_name,email,country,created_at
+C001,Ana Silva,Ana.Silva@Email.com,PT,2025-01-01 09:00:00
+C002,Bruno Costa,bruno.costa@email.com,PT,2025-01-03 11:00:00
+C001,Ana Silva,ana.silva@email.com,,2025-01-01 09:00:00
+C003,,c3@email.com,ES,2025-01-05 15:30:00
